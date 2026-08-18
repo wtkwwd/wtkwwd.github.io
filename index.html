@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mia Kao 知識內容作品集</title>
+<meta name="description" content="Mia Kao — 跨產業數位行銷與內容企劃專業工作者。線上課程、直播講座與知識內容企劃作品集。">
+<meta property="og:title" content="Mia Kao 知識內容作品集">
+<meta property="og:description" content="跨產業數位行銷與內容企劃專業工作者">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   顏色設定 — 想換色只要改這幾行
+   ============================================================ */
+:root{
+  --bg:        #EFE7DA;   /* 頁面底色（米） */
+  --bg-alt:    #E6DACA;   /* 分區底色（深一點的米） */
+  --card:      #FBF7F0;   /* 卡片底色 */
+  --ink:       #2B1F17;   /* 主要文字（深咖） */
+  --ink-soft:  #6E5B4B;   /* 次要文字 */
+  --mocha:     #6F4B31;   /* 重點色（咖） */
+  --espresso:  #3D2919;   /* 最深的咖 */
+  --line:      #D6C6B0;   /* 線條 */
+
+  --serif: "Noto Serif TC", serif;
+  --sans:  "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{ width:90%; max-width:1180px; margin:0 auto; }
+
+/* ---------- 最上面的招牌 ---------- */
+.hero{
+  padding:88px 0 64px;
+  border-bottom:1px solid var(--line);
+}
+.hero-name{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(2.6rem, 7vw, 4.4rem);
+  letter-spacing:.02em;
+  margin:0 0 14px;
+  line-height:1.1;
+}
+.hero-tag{
+  font-size:clamp(.98rem, 2.2vw, 1.12rem);
+  font-weight:400;
+  color:var(--ink-soft);
+  margin:0 0 18px;
+  max-width:34em;
+}
+.hero-kicker{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(1.05rem, 2.6vw, 1.32rem);
+  color:var(--mocha);
+  letter-spacing:.22em;
+  margin:0 0 30px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.hero-kicker::before{
+  content:"";
+  width:40px;
+  height:2px;
+  background:var(--mocha);
+  flex:0 0 auto;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 28px;
+  font-size:.86rem;
+  letter-spacing:.08em;
+  color:var(--mocha);
+}
+.hero-meta span::before{
+  content:"—";
+  margin-right:8px;
+  opacity:.5;
+}
+
+/* ---------- 分類標題 ---------- */
+.section{ padding:64px 0 8px; }
+.section-head{
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+  margin-bottom:30px;
+  border-bottom:2px solid var(--espresso);
+  padding-bottom:10px;
+}
+.section-title{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(1.5rem, 3.6vw, 2rem);
+  margin:0;
+  letter-spacing:.04em;
+}
+.section-count{
+  font-size:.8rem;
+  letter-spacing:.14em;
+  color:var(--mocha);
+  margin-left:auto;
+  white-space:nowrap;
+}
+
+/* ---------- 卡片區 ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+  gap:30px 26px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* 正方形封面 —— 每張卡的框都一樣大，圖片自動置中縮放、完整顯示不裁切 */
+.cover{
+  all:unset;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  padding:14px;
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  cursor:zoom-in;
+  overflow:hidden;
+}
+.cover img{
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  transition:transform .45s ease;
+}
+.card:hover .cover img{ transform:scale(1.04); }
+.cover:focus-visible{ outline:3px solid var(--mocha); outline-offset:-3px; }
+
+.cover-hint{
+  position:absolute;
+  left:0; bottom:0;
+  background:var(--espresso);
+  color:#F3EADD;
+  font-size:.68rem;
+  letter-spacing:.12em;
+  padding:5px 12px;
+  opacity:0;
+  transform:translateY(100%);
+  transition:.28s ease;
+}
+.card:hover .cover-hint,
+.cover:focus-visible .cover-hint{ opacity:1; transform:translateY(0); }
+
+.card-body{
+  padding:18px 18px 20px;
+  display:flex;
+  flex-direction:column;
+  flex-grow:1;
+}
+.card-title{
+  font-family:var(--serif);
+  font-size:1.06rem;
+  font-weight:700;
+  line-height:1.45;
+  margin:0 0 6px;
+}
+.card-sub{
+  font-size:.84rem;
+  color:var(--ink-soft);
+  margin:0 0 14px;
+  line-height:1.6;
+}
+
+/* ---------- 標籤 ---------- */
+.tags{
+  list-style:none;
+  padding:0;
+  margin:0 0 16px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.tags li{
+  font-size:.72rem;
+  letter-spacing:.03em;
+  padding:3px 9px;
+  border:1px solid var(--line);
+  color:var(--ink-soft);
+  border-radius:2px;
+  white-space:nowrap;
+}
+/* 成效數字用實心，一眼看得出規模 */
+.tags li.result{
+  background:var(--espresso);
+  border-color:var(--espresso);
+  color:#F3EADD;
+  font-weight:500;
+}
+
+.card-links{
+  margin-top:auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.card-links a{
+  font-size:.8rem;
+  color:var(--mocha);
+  text-decoration:none;
+  border-bottom:1px solid currentColor;
+  padding-bottom:1px;
+}
+.card-links a:hover{ color:var(--espresso); }
+
+/* ---------- 最下面的其他作品 ---------- */
+.footer{
+  margin-top:80px;
+  background:var(--bg-alt);
+  border-top:1px solid var(--line);
+  padding:56px 0 64px;
+}
+.footer-inner{ text-align:center; }
+.footer p{
+  font-family:var(--serif);
+  font-size:clamp(1.1rem, 2.6vw, 1.4rem);
+  margin:0 0 22px;
+}
+.footer a.btn{
+  display:inline-block;
+  background:var(--espresso);
+  color:#F3EADD;
+  text-decoration:none;
+  padding:13px 34px;
+  font-size:.9rem;
+  letter-spacing:.08em;
+  transition:background .25s;
+}
+.footer a.btn:hover{ background:var(--mocha); }
+.footer small{
+  display:block;
+  margin-top:34px;
+  color:var(--ink-soft);
+  font-size:.76rem;
+  letter-spacing:.06em;
+}
+
+/* ============================================================
+   燈箱（點圖片放大）
+   ============================================================ */
+.lb{
+  position:fixed; inset:0; z-index:999;
+  background:rgba(31,21,14,.94);
+  display:none;
+  align-items:center; justify-content:center;
+  padding:24px;
+}
+.lb.open{ display:flex; }
+
+.lb-panel{
+  background:var(--card);
+  max-width:760px;
+  width:100%;
+  max-height:92vh;
+  overflow-y:auto;
+  border:1px solid var(--mocha);
+}
+.lb-stage{
+  position:relative;
+  background:var(--bg-alt);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:320px;
+  padding:16px;
+}
+.lb-stage img{
+  display:block;
+  max-width:100%;
+  max-height:60vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+.lb-counter{
+  position:absolute; right:12px; bottom:12px;
+  background:rgba(61,41,25,.85);
+  color:#F3EADD;
+  font-size:.74rem;
+  letter-spacing:.1em;
+  padding:4px 12px;
+}
+.lb-nav{
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(61,41,25,.8);
+  color:#F3EADD;
+  border:none;
+  width:44px; height:60px;
+  font-size:1.5rem;
+  cursor:pointer;
+  line-height:1;
+}
+.lb-nav:hover{ background:var(--espresso); }
+.lb-prev{ left:0; }
+.lb-next{ right:0; }
+
+.lb-info{ padding:22px 26px 26px; }
+.lb-cat{
+  font-size:.74rem;
+  letter-spacing:.16em;
+  color:var(--mocha);
+  margin:0 0 8px;
+}
+.lb-title{
+  font-family:var(--serif);
+  font-size:1.3rem;
+  font-weight:700;
+  margin:0 0 4px;
+  line-height:1.45;
+}
+.lb-sub{
+  font-size:.9rem;
+  color:var(--ink-soft);
+  margin:0 0 16px;
+}
+.lb-info .tags{ margin-bottom:18px; }
+.lb-info .card-links{ border-top:1px solid var(--line); }
+
+.lb-close{
+  position:absolute; top:18px; right:22px;
+  background:none; border:none;
+  color:#EDE0CE;
+  font-size:2.1rem;
+  line-height:1;
+  cursor:pointer;
+  padding:4px 10px;
+}
+.lb-close:hover{ color:#fff; }
+
+/* ---------- 手機 ---------- */
+@media (max-width:600px){
+  .hero{ padding:60px 0 44px; }
+  .grid{ grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:20px 14px; }
+  .card-body{ padding:14px; }
+  .card-title{ font-size:.98rem; }
+  .lb{ padding:0; }
+  .lb-panel{ max-height:100vh; height:100%; }
+  .lb-close{ top:8px; right:10px; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{ transition:none !important; animation:none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="hero-name">Mia Kao</h1>
+    <p class="hero-tag">跨產業數位行銷與內容企劃專業工作者</p>
+    <p class="hero-kicker">知識內容作品集</p>
+    <div class="hero-meta">
+      <span id="meta-count"></span>
+      <span id="meta-cats"></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>看文字、大型活動等其他類型作品</p>
+    <a class="btn" href="https://drive.google.com/drive/u/0/folders/1QJqzWWFo9nrOiy_ZyqQ2oq2dgS8mfg26" target="_blank" rel="noopener">前往作品資料夾</a>
+    <small>© 2026 Mia Kao</small>
+  </div>
+</footer>
+
+<!-- 燈箱 -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="作品詳細">
+  <button class="lb-close" id="lbClose" aria-label="關閉">&times;</button>
+  <div class="lb-panel">
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="">
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一張">&#8249;</button>
+      <button class="lb-nav lb-next" id="lbNext" aria-label="下一張">&#8250;</button>
+      <div class="lb-counter" id="lbCounter"></div>
+    </div>
+    <div class="lb-info">
+      <p class="lb-cat" id="lbCat"></p>
+      <h2 class="lb-title" id="lbTitle"></h2>
+      <p class="lb-sub" id="lbSub"></p>
+      <ul class="tags" id="lbTags"></ul>
+      <div class="card-links" id="lbLinks"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   作品資料 — 以後要新增作品，複製一整段 { ... } 貼在後面就好
+   ------------------------------------------------------------
+   cat    : 分類（會自動歸到對應的標題底下）
+   title  : 課程名稱第一行
+   sub    : 課程名稱第二行（沒有就寫 ""）
+   tags   : 標籤。含「營業額」「報名者」的會變成深色，顯示在卡片外面；
+            其他角色分工的標籤是淺色，點開圖片後才顯示
+   imgs   : 圖片檔名，全部放在 img 資料夾裡。
+            第一個是卡片上的封面，後面依序是點開後可左右切換的內圖
+   links  : 連結，可以放多個
+   ============================================================ */
+const items = [
+  { cat:"學習方法",
+    title:"AI 國考實戰全面教學", sub:"生成心智圖及記憶宮殿高效記憶",
+    tags:["錄播課程","再行銷","營業額300萬+"],
+    imgs:["a1-cover.png","a1-1.png","a1-2.png"],
+    links:[{label:"專案連結", url:"https://academy.lawplayer.com/courses/ai-study-techniques"}] },
+
+  { cat:"學習方法",
+    title:"三小時建立你的 Notion 備考筆記資料庫", sub:"告別厚重書本與雜亂筆記",
+    tags:["錄播課程","開發主責","內容主責","製作主責","行銷主責","營業額300萬+"],
+    imgs:["a2-cover.jpg","a2-1.png","a2-2.png","a2-3.png"],
+    links:[{label:"專案連結", url:"https://academy.lawplayer.com/courses/notion-exam-notes"}] },
+
+  { cat:"生活風格",
+    title:"4 間花店聯手打造的花藝課", sub:"輕鬆培養第二專長",
+    tags:["錄播課程","內容共作","行銷共作","營業額500萬+"],
+    imgs:["b1-cover.png","b1-1.png","b1-2.png"],
+    links:[{label:"專案連結", url:"https://hahow.in/courses/64912b2dc008c91588590367"}] },
+
+  { cat:"程式設計",
+    title:"進階 SQL 的五十道練習", sub:"資料庫功力再提升",
+    tags:["錄播課程","內容主責","行銷共作","營業額100萬+"],
+    imgs:["c1-cover.png","c1-1.png","c1-2.jpg"],
+    links:[{label:"專案連結", url:"https://hahow.in/courses/645734e4ce9d5fb4442d91cd"}] },
+
+  { cat:"職場技能",
+    title:"自造機會x人生創業", sub:"社群時代最誠實的個人品牌建立指南",
+    tags:["付費直播講座","錄播課程","內容輔助","製作主責","行銷輔助","營業額50萬+"],
+    imgs:["d1-cover.jpg","d1-1.jpg","d1-2.jpg","d1-3.jpg","d1-4.jpg"],
+    links:[{label:"專案連結", url:"https://hahow.in/courses/62d5100fea832b0007f140c6"}] },
+
+  { cat:"職場技能",
+    title:"台美數據分析職涯教戰守則", sub:"求職密技&職涯發展全解析",
+    tags:["免費直播講座","內容主責","製作主責","行銷主責","報名者1000+"],
+    imgs:["d2-cover.jpg"],
+    links:[{label:"專案連結", url:"https://www.accupass.com/event/2309271140171012240182"}] },
+
+  { cat:"設計",
+    title:"諾米 x 曲奇大師電繪班系列", sub:"",
+    tags:["付費直播講座","內容主責","製作主責","行銷主責","營業額20萬+"],
+    imgs:["e1-cover.png","e1-1.jpg","e1-2.png"],
+    links:[{label:"專案連結", url:"https://events.hahow.in/kookienuomi-25061"}] },
+
+  { cat:"設計",
+    title:"用免費軟體 Canva 做設計系列", sub:"",
+    tags:["付費直播講座","開發主責","內容主責","製作主責","行銷主責","營業額10萬+"],
+    imgs:["e2-cover.png","e2-1.jpg","e2-2.jpg","e2-3.png","e2-4.png"],
+    links:[
+      {label:"專案連結 1", url:"https://hahow.in/live-events/635f9881fb3f8f1d36fbfdeb"},
+      {label:"專案連結 2", url:"https://hahow.in/live-events/635f9976ba9b17b5565b0b1a"}
+    ] },
+
+  { cat:"設計",
+    title:"風格電繪實作課", sub:"昭和畫報風格",
+    tags:["付費直播講座","內容主責","製作主責","行銷主責","營業額5-10萬"],
+    imgs:["e3-cover.jpg","e3-1.jpg"],
+    links:[{label:"專案連結", url:"https://hahow.in/live-events/6334169e3e9d570007891855"}] },
+
+  { cat:"設計",
+    title:"接案必學 20 年經驗分享", sub:"用 PS 和 AI 為自己加薪吧",
+    tags:["付費直播講座","開發主責","內容主責","製作主責","行銷主責","營業額5-10萬"],
+    imgs:["e4-cover.jpg","e4-1.jpg","e4-2.jpg","e4-3.jpg"],
+    links:[{label:"專案連結", url:"https://hahow.in/campaigns/kakadesign"}] },
+
+  { cat:"AI應用",
+    title:"AIGC時代來臨", sub:"數位工作者如何踏上浪潮成為領航者",
+    tags:["付費直播論壇","內容輔助","製作主責","行銷主責","營業額5-10萬"],
+    imgs:["f1-cover.png","f1-1.jpg"],
+    links:[{label:"專案連結", url:"https://hahow.in/live-events/6450af12b8fd2f1648ba1208"}] },
+
+  { cat:"AI應用",
+    title:"ChatGPT大對決！", sub:"AI 高手有效詠唱x精準提問",
+    tags:["免費直播講座","內容輔助","製作主責","行銷輔助","報名者1000+"],
+    imgs:["f2-cover.jpg","f2-1.png","f2-2.jpg"],
+    links:[{label:"專案連結", url:"https://hahow.in/live-events/645c56ba59f631b99da23c6c"}] },
+];
+
+/* 分類的顯示順序 — 調整這裡就能改網頁上的排列順序 */
+const catOrder = ["學習方法","生活風格","程式設計","職場技能","設計","AI應用"];
+
+
+/* ==================== 以下不用改 ==================== */
+
+const placeholder = (() => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">' +
+    '<rect width="400" height="400" fill="#E6DACA"/>' +
+    '<text x="200" y="208" fill="#A8927A" font-family="sans-serif" font-size="22" ' +
+    'text-anchor="middle" letter-spacing="4">圖片待補</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+})();
+
+const isResult = t => /營業額|報名者|學員|銷售/.test(t);
+const coverOf   = it => `img/${it.imgs[0]}`;
+const galleryOf = it => it.imgs.map(f => `img/${f}`);
+
+function tagList(tags){
+  const ul = document.createElement('ul');
+  ul.className = 'tags';
+  tags.forEach(t => {
+    const li = document.createElement('li');
+    li.textContent = t;
+    if (isResult(t)) li.classList.add('result');
+    ul.appendChild(li);
+  });
+  return ul;
+}
+
+function linkList(links){
+  const div = document.createElement('div');
+  div.className = 'card-links';
+  links.forEach(l => {
+    const a = document.createElement('a');
+    a.href = l.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = l.label;
+    div.appendChild(a);
+  });
+  return div;
+}
+
+function buildCard(item){
+  const card = document.createElement('article');
+  card.className = 'card';
+
+  const cover = document.createElement('button');
+  cover.className = 'cover';
+  cover.setAttribute('aria-label', `放大看「${item.title}」的圖片`);
+  const img = document.createElement('img');
+  img.src = coverOf(item);
+  img.alt = item.title;
+  img.loading = 'lazy';
+  img.onerror = function(){ this.onerror = null; this.src = placeholder; };
+  cover.appendChild(img);
+  const hint = document.createElement('span');
+  hint.className = 'cover-hint';
+  hint.textContent = '點圖看細節';
+  cover.appendChild(hint);
+  cover.addEventListener('click', () => openLightbox(item, 0));
+  card.appendChild(cover);
+
+  const body = document.createElement('div');
+  body.className = 'card-body';
+
+  const h3 = document.createElement('h3');
+  h3.className = 'card-title';
+  h3.textContent = item.title;
+  body.appendChild(h3);
+
+  if (item.sub) {
+    const p = document.createElement('p');
+    p.className = 'card-sub';
+    p.textContent = item.sub;
+    body.appendChild(p);
+  }
+
+  const outer = item.tags.filter(isResult);
+  if (outer.length) body.appendChild(tagList(outer));
+
+  body.appendChild(linkList(item.links));
+  card.appendChild(body);
+  return card;
+}
+
+function render(){
+  const main = document.getElementById('main');
+  const cats = catOrder.filter(c => items.some(i => i.cat === c));
+  const extra = [...new Set(items.map(i => i.cat))].filter(c => !catOrder.includes(c));
+
+  [...cats, ...extra].forEach(cat => {
+    const group = items.filter(i => i.cat === cat);
+    const sec = document.createElement('section');
+    sec.className = 'section';
+
+    const head = document.createElement('div');
+    head.className = 'section-head';
+    const h2 = document.createElement('h2');
+    h2.className = 'section-title';
+    h2.textContent = cat;
+    const count = document.createElement('span');
+    count.className = 'section-count';
+    count.textContent = `${group.length} 件作品`;
+    head.append(h2, count);
+    sec.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    group.forEach(i => grid.appendChild(buildCard(i)));
+    sec.appendChild(grid);
+    main.appendChild(sec);
+  });
+
+  document.getElementById('meta-count').textContent = `${items.length} 件課程與講座專案`;
+  document.getElementById('meta-cats').textContent = `${[...cats, ...extra].length} 個主題領域`;
+}
+
+/* ---------- 燈箱 ---------- */
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCounter = document.getElementById('lbCounter');
+const lbPrev = document.getElementById('lbPrev');
+const lbNext = document.getElementById('lbNext');
+let gallery = [], idx = 0, lastFocus = null;
+
+function showImage(){
+  lbImg.src = gallery[idx];
+  lbImg.onerror = function(){ this.onerror = null; this.src = placeholder; };
+  const many = gallery.length > 1;
+  lbCounter.style.display = many ? 'block' : 'none';
+  lbPrev.style.display = many ? 'block' : 'none';
+  lbNext.style.display = many ? 'block' : 'none';
+  lbCounter.textContent = `${idx + 1} / ${gallery.length}`;
+}
+
+function openLightbox(item, start){
+  lastFocus = document.activeElement;
+  gallery = galleryOf(item);
+  idx = start || 0;
+
+  document.getElementById('lbCat').textContent = item.cat;
+  document.getElementById('lbTitle').textContent = item.title;
+  const sub = document.getElementById('lbSub');
+  sub.textContent = item.sub || '';
+  sub.style.display = item.sub ? 'block' : 'none';
+  lbImg.alt = item.title;
+
+  const tagsEl = document.getElementById('lbTags');
+  tagsEl.replaceChildren(...tagList(item.tags).childNodes);
+
+  const linksEl = document.getElementById('lbLinks');
+  linksEl.replaceChildren(...linkList(item.links).childNodes);
+
+  showImage();
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('lbClose').focus();
+}
+
+function closeLightbox(){
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+
+function step(n){
+  idx = (idx + n + gallery.length) % gallery.length;
+  showImage();
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+lbPrev.addEventListener('click', () => step(-1));
+lbNext.addEventListener('click', () => step(1));
+lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft')  step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+
+render();
+</script>
+</body>
+</html>
